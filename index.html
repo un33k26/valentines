@@ -1,0 +1,515 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="utf-8" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <title>Bilal ❤ Samia — Valentine CI</title>
+
+  <style>
+
+    :root { color-scheme: dark; }
+
+    body{
+
+      margin:0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+      background: radial-gradient(1200px 700px at 70% 20%, #3a184e 0%, #0b0a14 60%, #05060b 100%);
+
+      color:#f3efff;
+
+      display:flex; align-items:center; justify-content:center; min-height:100vh;
+
+      padding:16px;
+
+    }
+
+    .card{
+
+      width:min(900px, 100%);
+
+      background: rgba(12, 10, 22, 0.78);
+
+      border:1px solid rgba(255,255,255,0.12);
+
+      box-shadow: 0 10px 40px rgba(0,0,0,0.65);
+
+      border-radius:18px; overflow:hidden;
+
+      backdrop-filter: blur(10px);
+
+    }
+
+    header{
+
+      display:flex; gap:10px; align-items:center;
+
+      padding:14px 16px;
+
+      border-bottom:1px solid rgba(255,255,255,0.10);
+
+      background: rgba(0,0,0,0.25);
+
+    }
+
+    .dot{ width:11px; height:11px; border-radius:50%; opacity:0.9 }
+
+    .dot.red{ background:#ff5f56 } .dot.yellow{ background:#ffbd2e } .dot.green{ background:#27c93f }
+
+    header .title{ margin-left:8px; font-weight:800; letter-spacing:0.2px; opacity:0.92 }
+
+    main{ padding:18px 16px 18px; }
+
+    .grid{ display:grid; grid-template-columns: 1.1fr 0.9fr; gap:16px; }
+
+    @media (max-width: 860px){ .grid{ grid-template-columns:1fr; } }
+
+    .panel{
+
+      border:1px solid rgba(255,255,255,0.10);
+
+      border-radius:14px;
+
+      background: rgba(6,7,13,0.55);
+
+      overflow:hidden;
+
+    }
+
+    .panel h3{
+
+      margin:0; padding:12px 12px;
+
+      border-bottom:1px solid rgba(255,255,255,0.08);
+
+      font-size:13px; text-transform:uppercase; letter-spacing:0.12em; opacity:0.85;
+
+    }
+
+    .panel .body{ padding:12px; }
+
+    .term{
+
+      height:330px; overflow:auto;
+
+      padding:12px; border-radius:12px;
+
+      background: linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.55));
+
+      border:1px solid rgba(255,255,255,0.08);
+
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.2);
+
+      font-size:13px; line-height:1.55;
+
+      white-space:pre-wrap;
+
+    }
+
+    .muted{ opacity:0.80 }
+
+    label{ font-size:12px; opacity:0.82; display:block; margin: 10px 0 6px; }
+
+    textarea{
+
+      width:100%;
+
+      box-sizing:border-box;
+
+      padding:10px 10px;
+
+      border-radius:10px;
+
+      border:1px solid rgba(255,255,255,0.14);
+
+      background: rgba(0,0,0,0.35);
+
+      color:#fff;
+
+      font-family: inherit;
+
+      outline:none;
+
+      min-height:120px; resize:vertical;
+
+    }
+
+    button{
+
+      cursor:pointer;
+
+      padding:10px 12px;
+
+      border-radius:12px;
+
+      border:1px solid rgba(255,255,255,0.16);
+
+      background: rgba(255, 64, 129, 0.18);
+
+      color:#ffd4e3;
+
+      font-weight:800;
+
+      font-family: inherit;
+
+      transition: transform .08s ease, background .2s ease, border-color .2s ease;
+
+      user-select:none;
+
+    }
+
+    button:hover{ transform: translateY(-1px); border-color: rgba(255,255,255,0.28); background: rgba(255, 64, 129, 0.28); }
+
+    button:active{ transform: translateY(0px) scale(0.99); }
+
+    .secondary{ background: rgba(99, 102, 241, 0.16); color:#d9dcff; }
+
+    .ghost{ background: rgba(255,255,255,0.06); color:#f0f0ff; }
+
+    .ok{ background: rgba(34,197,94,0.16); color:#d5ffe3; }
+
+    .danger{ background: rgba(239,68,68,0.14); color:#ffd7d7; }
+
+    .badge{
+
+      display:inline-flex; align-items:center; gap:8px;
+
+      padding:6px 10px; border-radius:999px;
+
+      border:1px solid rgba(255,255,255,0.12);
+
+      background: rgba(255,255,255,0.06);
+
+      font-size:12px;
+
+    }
+
+    .cta-area{ display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; align-items:center; }
+
+    .linkbox{
+
+      padding:10px; border-radius:12px;
+
+      border:1px dashed rgba(255,255,255,0.18);
+
+      background: rgba(0,0,0,0.28);
+
+      overflow:auto; word-break:break-all;
+
+      font-size:12px;
+
+    }
+
+    .big-question{
+
+      font-size:30px; font-weight:900; letter-spacing:-0.02em; margin:0 0 10px;
+
+    }
+
+    .sub{ margin:0 0 12px; opacity:0.90 }
+
+    .btns{ display:flex; gap:12px; flex-wrap:wrap; position:relative; }
+
+    .noBtn{ position:relative; }
+
+    .result{
+
+      margin-top:12px;
+
+      padding:12px; border-radius:14px;
+
+      border:1px solid rgba(255,255,255,0.12);
+
+      background: rgba(0,0,0,0.32);
+
+      display:none;
+
+    }
+
+    .result.show{ display:block; }
+
+    .tiny{ font-size:12px; opacity:0.74 }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="card">
+
+    <header>
+
+      <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+
+      <div class="title">valentine-ci · bilal → samia</div>
+
+      <div style="margin-left:auto" class="badge"><span>💗</span><span id="modeBadge">generator</span></div>
+
+    </header>
+
+
+
+    <main>
+
+      <div class="grid">
+
+        <section class="panel">
+
+          <h3>Terminal</h3>
+
+          <div class="body">
+
+            <div id="terminal" class="term"></div>
+
+            <div class="tiny muted" style="margin-top:10px">
+
+              Romantic mode: enabled. Payload lives in URL hash (no backend).
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+
+        <section class="panel">
+
+          <h3 id="rightTitle">Generate Your Unique Valentine Link</h3>
+
+          <div class="body" id="rightBody"></div>
+
+        </section>
+
+      </div>
+
+    </main>
+
+  </div>
+
+
+
+<script>
+
+/* utils */
+
+const $ = (s) => document.querySelector(s);
+
+const enc = (o) => btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+
+const dec = (s) => JSON.parse(decodeURIComponent(escape(atob(s))));
+
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+function randId(){ const a=new Uint8Array(8); crypto.getRandomValues(a); return [...a].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+
+function nowISO(){ return new Date().toISOString().slice(0,19).replace('T',' '); }
+
+
+
+/* terminal typing */
+
+const term = $("#terminal");
+
+async function typeLine(text, delay=12){
+
+  for(let i=0;i<text.length;i++){
+
+    term.textContent += text[i];
+
+    term.scrollTop = term.scrollHeight;
+
+    await sleep(delay);
+
+  }
+
+  term.textContent += "\n";
+
+  term.scrollTop = term.scrollHeight;
+
+}
+
+async function bootSequence(payload){
+
+  term.textContent = "";
+
+  await typeLine(`[${nowISO()}] $ git clone love://repo/bilal-samia`);
+
+  await typeLine(`Cloning into 'forever'... done.`);
+
+  await sleep(180);
+
+  await typeLine(`[${nowISO()}] $ cd forever && npm ci`);
+
+  await typeLine(`added 2 hearts, audited 1 soul. ✅`);
+
+  await sleep(180);
+
+  await typeLine(`[${nowISO()}] $ npm test`);
+
+  await typeLine(`RUN  test/romance.spec.js`);
+
+  await sleep(120);
+
+  await typeLine(` ✓ kindness (stable)`);
+
+  await typeLine(` ✓ laughter (high availability)`);
+
+  await typeLine(` ✓ patience (infinite retries)`);
+
+  await typeLine(` ✓ my_heart_targets_samia (true)`);
+
+  await sleep(180);
+
+  await typeLine(`[${nowISO()}] $ npm run deploy:valentine`);
+
+  await typeLine(`Deploying…`);
+
+  await sleep(120);
+
+  await typeLine(`✨ Ready.`);
+
+  if(payload){
+
+    await typeLine(`\nvalentine-ci summary:`);
+
+    await typeLine(`  author: ${payload.from}`);
+
+    await typeLine(`  target: ${payload.to}`);
+
+    await typeLine(`  branch: feature/be-my-valentine-${payload.id}`);
+
+  }
+
+}
+
+
+
+/* app modes */
+
+function isProposalMode(){ return location.hash && location.hash.startsWith("#v="); }
+
+
+
+function renderGenerator(){
+
+  $("#modeBadge").textContent = "generator";
+
+  $("#rightTitle").textContent = "Generate Your Unique Valentine Link";
+
+
+
+  $("#rightBody").innerHTML = `
+
+    <div class="muted">Bilal → Samia, romantic build. Write your message, then send the link.</div>
+
+
+
+    <label>Message to Samia</label>
+
+    <textarea id="msg"></textarea>
+
+
+
+    <div class="cta-area">
+
+      <button id="build" class="ok">Build link ✅</button>
+
+      <button id="surprise" class="secondary">Romantic surprise 💌</button>
+
+      <button id="preview" class="ghost">Preview</button>
+
+    </div>
+
+
+
+    <div id="out" class="result">
+
+      <div class="badge">🔗 Shareable link</div>
+
+      <div id="link" class="linkbox" style="margin-top:10px"></div>
+
+      <div class="cta-area">
+
+        <button id="copy" class="ok">Copy link</button>
+
+        <button id="open" class="secondary">Open</button>
+
+      </div>
+
+      <div class="tiny muted" style="margin-top:8px">
+
+        Host on GitHub Pages (or any static host). The payload is inside the URL.
+
+      </div>
+
+    </div>
+
+  `;
+
+
+
+  const msg = $("#msg");
+
+  const out = $("#out");
+
+  const linkEl = $("#link");
+
+
+
+  const romanticTemplates = [
+
+`Samia,
+
+
+
+I know we both love clean code… but you’re the part of my life that never needs refactoring.
+
+You make everything feel lighter, safer, and more beautiful.
+
+
+
+Will you be my Valentine? 💗
+
+— Bilal`,
+
+`Samia,
+
+
+
+If love had an API, you’d be my only required dependency.
+
+Every day with you feels like home.
+
+
+
+Will you be my Valentine? 💘
+
+— Bilal`,
+
+`My Samia,
+
+
+
+You’re my favorite person to do life with—through every commit, every bug, every late night.
+
+I choose you in every timeline.
+
+
+
+Will you be my Valentine? ❤️
+
+— Bilal`,
+
+`Samia,
+
+
+
+You’re the reason my heart runs in production with zero downtime.
+
+...
